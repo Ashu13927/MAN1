@@ -1,0 +1,31 @@
+NotesDeck Android project - how to get the APK
+==============================================
+
+This folder is a complete Android app (the NotesDeck web app is bundled inside it,
+so it works with or without internet). You only need to turn it into an APK file.
+
+OPTION A - free, no software to install (GitHub does the build)
+1. Create a free account at github.com and make a new repository (private is fine).
+2. Upload the CONTENTS of this folder to it (drag all files and folders into the
+   "Add file -> Upload files" page, including the hidden ".github" folder).
+   Tip: if the .github folder will not upload from your phone, use a computer,
+   or use "Add file -> Create new file" and type  .github/workflows/build-apk.yml
+   then paste the text of that file.
+3. Open the "Actions" tab. The "Build APK" job starts by itself (about 5 minutes).
+4. Click the finished run, scroll to "Artifacts", download "NotesDeck-apk" (a zip),
+   unzip it and you get  app-debug.apk .
+5. Copy app-debug.apk to your phone, tap it, and allow "Install unknown apps" when asked.
+
+OPTION B - Android Studio (on a computer)
+1. Install Android Studio, choose File -> Open, select this folder.
+2. Wait for Gradle sync, then Build -> Build Bundle(s) / APK(s) -> Build APK(s).
+3. The file is in app/build/outputs/apk/debug/app-debug.apk
+
+NOTES
+- This is a "debug" APK: fine for your own phone. For Play Store you would sign a release build.
+- Needs Android 10 or newer.
+- Exported PPTX / PDF files are saved into your phone's Downloads folder.
+- The built-in Voice button is not available inside the Android app (Android's WebView has no
+  speech service). Tap the text box and use the microphone key on your keyboard instead; that
+  works offline too if you download your language in Gboard -> Voice typing.
+- To update the app later: replace the files in app/src/main/assets/www and build again.

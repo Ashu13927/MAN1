@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2F6FED">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>NotesDeck</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- HOME -->
+<main id="home" class="screen">
+  <header class="top">
+    <h1>NotesDeck</h1>
+    <span id="offlineState" class="pill">Starting…</span>
+  </header>
+  <section class="home-actions">
+    <button id="btnNew" class="primary big">＋ New notes</button>
+    <button id="btnImport" class="big">Open a PPT / PPTX file</button>
+    <button id="btnInstall" class="big hidden">Install app on this phone</button>
+  </section>
+  <h2>Your notes</h2>
+  <ul id="deckList" class="decklist"></ul>
+  <p id="emptyHint" class="hint">Nothing here yet. Start new notes, or open a PowerPoint file to edit it.</p>
+  <details class="tips">
+    <summary>Tips: voice, offline, install</summary>
+    <ul>
+      <li><b>Voice typing, fully offline:</b> tap in the text box and use the microphone on your keyboard (Gboard). Download your language once in Gboard settings → Voice typing → Offline speech recognition.</li>
+      <li><b>Voice button:</b> the built-in 🎤 button uses the browser's speech service, which usually needs internet. Say “new page” to start a fresh page.</li>
+      <li><b>Pages fill up by themselves:</b> when a page is full, extra text continues on the next page (an empty page is reused, otherwise a new one is made).</li>
+      <li><b>Importing a PPT</b> keeps the text, tables (as text) and pictures of each slide, and rebuilds them in a clean layout. Original designs and animations are not kept.</li>
+    </ul>
+  </details>
+</main>
+
+<!-- EDITOR -->
+<main id="editor" class="screen hidden">
+  <header class="top editor-top">
+    <button id="btnBack" class="icon" aria-label="Back to notes">‹</button>
+    <input id="deckTitle" aria-label="Notes title" placeholder="Notes title">
+    <button id="btnExport" class="primary small">Export</button>
+  </header>
+
+  <div class="stage"><canvas id="preview" aria-label="Page preview"></canvas></div>
+
+  <div class="nav">
+    <button id="btnPrev" class="icon" aria-label="Previous page">‹</button>
+    <button id="btnPages" class="pagebtn"><span id="pageLabel">Page 1 of 1</span> ▾</button>
+    <button id="btnNext" class="icon" aria-label="Next page">›</button>
+  </div>
+
+  <div class="meter" aria-hidden="true"><div id="meterFill"></div></div>
+  <div id="meterText" class="hint center"></div>
+
+  <label class="field">Page title
+    <input id="slideTitle" placeholder="Title (optional)" autocomplete="off">
+  </label>
+
+  <label class="field">Text <span class="hint inline">(one line = one point)</span>
+    <textarea id="slideBody" rows="7" placeholder="Type here, or tap 🎤 and speak…"></textarea>
+  </label>
+
+  <div class="toolbar">
+    <button id="btnMic" class="mic">🎤 Voice</button>
+    <select id="micLang" aria-label="Voice language">
+      <option value="en-IN">English (India)</option>
+      <option value="hi-IN">हिन्दी</option>
+      <option value="gu-IN">ગુજરાતી</option>
+      <option value="en-US">English (US)</option>
+    </select>
+    <button id="btnAddImg">🖼 Image</button>
+    <button id="btnCam">📷 Camera</button>
+  </div>
+  <div id="liveText" class="hint live"></div>
+
+  <div id="thumbs" class="thumbs"></div>
+
+  <div class="row">
+    <button id="btnAddPage" class="primary">＋ Add page</button>
+    <button id="btnDup">Duplicate</button>
+    <button id="btnUp">↑ Up</button>
+    <button id="btnDown">↓ Down</button>
+    <button id="btnDel" class="danger">Delete page</button>
+  </div>
+
+  <details class="settings">
+    <summary>Look &amp; layout</summary>
+    <label class="field inline-field">Colours
+      <select id="setTheme">
+        <option value="clean">Clean (white)</option>
+        <option value="dark">Dark</option>
+        <option value="warm">Warm</option>
+      </select>
+    </label>
+    <label class="field inline-field">Text size: <b id="sizeVal">22</b> pt
+      <input id="setSize" type="range" min="16" max="32" step="2" value="22">
+    </label>
+    <label class="check"><input id="setBullets" type="checkbox" checked> Show bullets</label>
+    <button id="btnTidy" class="wide">Tidy pages (merge half-empty pages)</button>
+    <p class="hint">Changing text size or bullets also tidies automatically.</p>
+  </details>
+  <div class="spacer"></div>
+</main>
+
+<!-- bottom sheet -->
+<div id="sheetBack" class="sheet-back hidden"></div>
+<section id="sheet" class="sheet hidden" role="dialog" aria-modal="true">
+  <div class="sheet-grip"></div>
+  <h3 id="sheetTitle"></h3>
+  <div id="sheetBody"></div>
+</section>
+
+<div id="busy" class="busy hidden"><div class="spin"></div><div id="busyText">Working…</div></div>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<input type="file" id="fileImport" accept=".pptx,.ppt,application/vnd.openxmlformats-officedocument.presentationml.presentation" hidden>
+<input type="file" id="fileImage" accept="image/*" multiple hidden>
+<input type="file" id="fileCamera" accept="image/*" capture="environment" hidden>
+
+<script src="lib/jszip.min.js"></script>
+<script src="lib/pptxgen.bundle.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
